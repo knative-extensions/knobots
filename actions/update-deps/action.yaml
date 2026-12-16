@@ -33,12 +33,13 @@ runs:
       uses: knative/actions/setup-go@main
       with:
         cache: 'false'
+    - name: Set up ko
+      uses: ko-build/setup-ko@61b4d1d396f5b2e7d6bb6fefdce3dc38d1a13445 # v0.10
     - name: Install dependency update tools
       shell: bash
       env:
         GOBIN: ${{ runner.temp }}/knobots/bin
       run: |
-        go install github.com/google/ko@latest
         go install github.com/google/go-licenses@latest
         go install github.com/dprotaso/modlog@latest
         go install knative.dev/toolbox/buoy@latest
